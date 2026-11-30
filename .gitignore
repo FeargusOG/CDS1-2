@@ -2,3 +2,5 @@
 UVmap_Sathya_annotated.h5ad
 .ipynb_checkpoints/
 __pycache__/
+figures/primary_expression_within_studies.png
+figures/primary_malignant_pca_by_study.png
