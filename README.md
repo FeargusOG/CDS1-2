@@ -74,13 +74,13 @@ ror1_group_comparisons = compare_sample_groups(adata, 'ROR1')
 
 For ROR1, the call saves four figures in `figures/ROR1/`.
 
-- `umap_ROR1_all_cells_by_stage.pdf` separates all cells into Healthy, Primary and Metastasis panels.
-- `dotplot_ROR1_all_cells_by_stage.pdf` compares the same five broad cell groups as the original dot plot across those sample origins.
-- `umap_ROR1_malignant_by_stage.pdf` shows only cells labelled malignant from Primary and Metastasis samples.
-- `dotplot_ROR1_malignant_by_stage.pdf` compares their detailed malignant-cell labels.
+- `umap_ROR1_broad_cell_types_by_stage.pdf` pairs the five broad cell groups with expression for each sample origin.
+- `dotplot_ROR1_broad_cell_types_by_stage.pdf` compares the same five broad cell groups as the original dot plot across those sample origins.
+- `umap_ROR1_detailed_cell_types_by_stage.pdf` pairs detailed cell identities with expression for each sample origin.
+- `dotplot_ROR1_detailed_cell_types_by_stage.pdf` compares the detailed cell types across those sample origins.
 
-Each UMAP places the cell identities beside the corresponding expression panel, with matching coordinates and axis limits. Expression panels share a colour scale for the same gene. The Scanpy dot plots show the percentage of cells with detected RNA through dot size and mean supplied expression through colour. The bars count cells across the displayed stages. A grey cross shows zero detection in a group with cells. A blank shows a group with no cells.
+Each UMAP places the cell identities beside the corresponding expression panel, with matching coordinates and axis limits. Expression panels share a colour scale for the same gene. The Scanpy dot plots show the percentage of cells with detected RNA through dot size and mean supplied expression through colour. The n beside each position gives the cell count for that cell type and stage. The bars on the right give the total across the displayed stages. A grey cross shows a group with no cells. A blank shows zero detection in a group with cells.
 
-The function also saves `ROR1_all_cells_by_stage.csv` and `ROR1_malignant_by_stage.csv`, returned as `ror1_group_comparisons['all_cells']` and `ror1_group_comparisons['malignant']`. For the detailed labels across all sample origins, see `ROR1_stage_detailed.csv` from `analyse_gene`. The notebook includes examples for CNR2, ROR1 and RIC8A.
+The function saves the broad summary to `ROR1_broad_cell_types_by_stage.csv` and returns it as `ror1_group_comparisons['all_cells']`. Detailed cell-type summaries are available in `ror1_group_comparisons['detailed']` and in `ROR1_detailed_cell_types_by_stage.csv` from `analyse_gene`. The notebook includes examples for CNR2, ROR1 and RIC8A.
 
-Sample origin and cell identity are separate labels. A primary or metastatic tumour sample also contains non-malignant cells. These plots retain the supplied annotations, including some cells labelled malignant in Healthy samples in the all-cells view. The malignant-only comparison explicitly excludes Healthy samples. Summaries pool cells across samples, so samples with more cells contribute more.
+Sample origin and cell identity are separate labels. A primary or metastatic tumour sample also contains non-malignant cells. These plots retain the supplied annotations, including some cells labelled malignant in Healthy samples in the all-cells view. Summaries pool cells across samples, so samples with more cells contribute more.

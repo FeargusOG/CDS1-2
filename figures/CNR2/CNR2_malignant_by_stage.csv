@@ -1,9 +1,0 @@
-Stage,annotation_level_3,cells,detected,mean_expression,samples,percent_detected
-Metastasis,Malignant_cell,5215,1,0.00057526364,5,0.019175455417066157
-Metastasis,Malignant_Oxphos,1264,1,0.00079113926,5,0.07911392405063292
-Metastasis,Malignant_Stress,19099,12,0.00062830513,5,0.06283051468663281
-Metastasis,Malignant_pEMT,8483,2,0.00023576565,3,0.023576564894494872
-Primary,Malignant_cell,17703,4,0.00022595041,21,0.022595040388634694
-Primary,Malignant_Oxphos,29161,82,0.0028462673,21,0.2811974897980179
-Primary,Malignant_Stress,24756,94,0.0039586364,20,0.3797059298755857
-Primary,Malignant_pEMT,33,0,0.0,7,0.0
