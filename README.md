@@ -46,7 +46,7 @@ Processed scRNA-seq adata: https://drive.google.com/file/d/1-aWa10ct86mHpfFyoaDg
 
    This runs every cell in order and saves outputs back into `UVmap.ipynb`. Execution stops if a cell fails. The timeout allows 10 minutes per cell. Open the notebook in VS Code or JupyterLab to inspect the results.
 
-Figures are saved in `figures/`. Leave `RUN_TSNE = False` for the default workflow.
+Gene outputs are saved in `figures/<gene>/`. The shared atlas UMAP and the CDS1/CDS2 reference plot are saved directly in `figures/`. Leave `RUN_TSNE = False` for the default workflow.
 
 ## Analyse another gene
 
@@ -58,8 +58,29 @@ cds2_summaries = analyse_gene(adata, 'CDS2')
 
 Replace `CDS2` with another gene symbol present in the atlas and choose a corresponding variable name. Run the new cell. When running from the command line, save the notebook with the new cell before executing it.
 
-Each call displays a dot plot, an expression UMAP and broad/detailed cell-type tables, and saves `dotplot_CDS2.pdf`, `umap_CDS2.pdf` and five `CDS2_*.csv` summaries in `figures/`. The summaries cover cell types, stage, study and sample. The function reports an error if the gene is absent from the atlas.
+Each call displays a dot plot, an expression UMAP and broad/detailed cell-type tables, and saves `dotplot_CDS2.pdf`, `umap_CDS2.pdf` and five `CDS2_*.csv` summaries in `figures/CDS2/`. The summaries cover cell types, stage, study and sample. The function reports an error if the gene is absent from the atlas.
 
-The returned tables are also available in Python, for example `cds2_summaries['detailed']`. To save files elsewhere, pass `output_dir='another_folder'` to `analyse_gene`.
+The returned tables are also available in Python, for example `cds2_summaries['detailed']`. Pass `output_dir='another_folder'` to write to `another_folder/CDS2/`.
 
-The expression UMAP uses the existing coordinates for all cells, including healthy references and tumour samples. Cells with no detected expression are grey, and positive cells are coloured by `log1p(expression)`. The dot plot and tables use the supplied expression values.
+The UMAP pairs an expression panel with a cell-type reference panel, using the same coordinates for both. It includes healthy references and tumour samples. In the expression panel, grey cells have no detected expression and positive cells are coloured by `log1p(expression)`. The dot plot and tables use the supplied expression values.
+
+## Compare healthy, primary and metastatic samples
+
+Run the final comparison section of the notebook, then use the following call for a gene of interest.
+
+```python
+ror1_group_comparisons = compare_sample_groups(adata, 'ROR1')
+```
+
+For ROR1, the call saves four figures in `figures/ROR1/`.
+
+- `umap_ROR1_all_cells_by_stage.pdf` separates all cells into Healthy, Primary and Metastasis panels.
+- `dotplot_ROR1_all_cells_by_stage.pdf` compares the same five broad cell groups as the original dot plot across those sample origins.
+- `umap_ROR1_malignant_by_stage.pdf` shows only cells labelled malignant from Primary and Metastasis samples.
+- `dotplot_ROR1_malignant_by_stage.pdf` compares their detailed malignant-cell labels.
+
+Each UMAP places the cell identities beside the corresponding expression panel, with matching coordinates and axis limits. Expression panels share a colour scale for the same gene. The Scanpy dot plots show the percentage of cells with detected RNA through dot size and mean supplied expression through colour. The bars count cells across the displayed stages. A grey cross shows zero detection in a group with cells. A blank shows a group with no cells.
+
+The function also saves `ROR1_all_cells_by_stage.csv` and `ROR1_malignant_by_stage.csv`, returned as `ror1_group_comparisons['all_cells']` and `ror1_group_comparisons['malignant']`. For the detailed labels across all sample origins, see `ROR1_stage_detailed.csv` from `analyse_gene`. The notebook includes examples for CNR2, ROR1 and RIC8A.
+
+Sample origin and cell identity are separate labels. A primary or metastatic tumour sample also contains non-malignant cells. These plots retain the supplied annotations, including some cells labelled malignant in Healthy samples in the all-cells view. The malignant-only comparison explicitly excludes Healthy samples. Summaries pool cells across samples, so samples with more cells contribute more.
