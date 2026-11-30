@@ -62,7 +62,7 @@ Each call displays a dot plot, an expression UMAP and broad/detailed cell-type t
 
 The returned tables are also available in Python, for example `cds2_summaries['detailed']`. Pass `output_dir='another_folder'` to write to `another_folder/CDS2/`.
 
-The UMAP pairs an expression panel with a cell-type reference panel, using the same coordinates for both. It includes healthy references and tumour samples. In the expression panel, grey cells have no detected expression and positive cells are coloured by `log1p(expression)`. The dot plot and tables use the supplied expression values.
+The UMAP pairs an expression panel with a cell-type reference panel, using the same coordinates for both. It includes healthy references and tumour samples. In the expression panel, grey cells have no detected expression and positive cells are coloured by `log1p(counts per 10,000)`. Each cell’s gene counts are divided by its total counts across all genes and multiplied by 10,000. Dot plot colours and the `mean_expression` column in the summary tables use the mean of these normalised values across all cells in the group.
 
 ## Compare healthy, primary and metastatic samples
 
@@ -79,7 +79,7 @@ For ROR1, the call saves four figures in `figures/ROR1/`.
 - `umap_ROR1_detailed_cell_types_by_stage.pdf` pairs detailed cell identities with expression for each sample origin.
 - `dotplot_ROR1_detailed_cell_types_by_stage.pdf` compares the detailed cell types across those sample origins.
 
-Each UMAP places the cell identities beside the corresponding expression panel, with matching coordinates and axis limits. Expression panels share a colour scale for the same gene. The Scanpy dot plots show the percentage of cells with detected RNA through dot size and mean supplied expression through colour. The n beside each position gives the cell count for that cell type and stage. The bars on the right give the total across the displayed stages. A grey cross shows a group with no cells. A blank shows zero detection in a group with cells.
+Each UMAP places the cell identities beside the corresponding expression panel, with matching coordinates and axis limits. Expression panels share a colour scale for the same gene. The Scanpy dot plots show the percentage of cells with detected RNA through dot size and mean normalised expression (counts per 10,000) through colour. The n beside each position gives the cell count for that cell type and stage. The bars on the right give the total across the displayed stages. A grey cross shows a group with no cells. A blank shows zero detection in a group with cells.
 
 The function saves the broad summary to `ROR1_broad_cell_types_by_stage.csv` and returns it as `ror1_group_comparisons['all_cells']`. Detailed cell-type summaries are available in `ror1_group_comparisons['detailed']` and in `ROR1_detailed_cell_types_by_stage.csv` from `analyse_gene`. The notebook includes examples for CNR2, ROR1 and RIC8A.
 
