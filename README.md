@@ -46,7 +46,7 @@ Processed scRNA-seq adata: https://drive.google.com/file/d/1-aWa10ct86mHpfFyoaDg
 
    This runs every cell in order and saves outputs back into `UVmap.ipynb`. Execution stops if a cell fails. The timeout allows 10 minutes per cell. Open the notebook in VS Code or JupyterLab to inspect the results.
 
-Gene outputs are saved in `figures/<gene>/`. The shared atlas UMAP and the CDS1/CDS2 reference plot are saved directly in `figures/`. Leave `RUN_TSNE = False` for the default workflow.
+Gene outputs are saved in `figures/<gene>/`. The shared atlas UMAP and the CDS1/CDS2 reference plots are saved directly in `figures/`. `dotplot.pdf` reproduces the original Figure 5A panel from the supplied raw counts, and `dotplot_normalised.pdf` shows the same genes after normalising each cell to 10,000 total counts. Leave `RUN_TSNE = False` for the default workflow.
 
 ## Analyse another gene
 
@@ -58,7 +58,7 @@ cds2_summaries = analyse_gene(adata, 'CDS2')
 
 Replace `CDS2` with another gene symbol present in the atlas and choose a corresponding variable name. Run the new cell. When running from the command line, save the notebook with the new cell before executing it.
 
-Each call displays a dot plot, an expression UMAP and broad/detailed cell-type tables, and saves `dotplot_CDS2.pdf`, `umap_CDS2.pdf` and five `CDS2_*.csv` summaries in `figures/CDS2/`. The summaries cover cell types, stage, study and sample. The function reports an error if the gene is absent from the atlas.
+Each call displays a dot plot, an expression UMAP and broad/detailed cell-type tables, and saves `dotplot_CDS2.pdf`, `umap_CDS2.pdf` and five `CDS2_*.csv` summaries in `figures/CDS2/`. The summaries cover cell types, stage, study and sample. Each table lists cells, detected cells, mean expression, source samples and the percentage detected. The function reports an error if the gene is absent from the atlas.
 
 The returned tables are also available in Python, for example `cds2_summaries['detailed']`. Pass `output_dir='another_folder'` to write to `another_folder/CDS2/`.
 
@@ -81,6 +81,10 @@ For ROR1, the call saves four figures in `figures/ROR1/`.
 
 Each UMAP places the cell identities beside the corresponding expression panel, with matching coordinates and axis limits. Expression panels share a colour scale for the same gene. The Scanpy dot plots show the percentage of cells with detected RNA through dot size and mean normalised expression (counts per 10,000) through colour. The n beside each position gives the cell count for that cell type and stage. The bars on the right give the total across the displayed stages. A grey cross shows a group with no cells. A blank shows zero detection in a group with cells.
 
-The function saves the broad summary to `ROR1_broad_cell_types_by_stage.csv` and returns it as `ror1_group_comparisons['all_cells']`. Detailed cell-type summaries are available in `ror1_group_comparisons['detailed']` and in `ROR1_detailed_cell_types_by_stage.csv` from `analyse_gene`. The notebook includes examples for CNR2, ROR1 and RIC8A.
+The function saves `ROR1_broad_cell_types_by_stage.csv` and `ROR1_detailed_cell_types_by_stage.csv`, returned as `ror1_group_comparisons['broad']` and `ror1_group_comparisons['detailed']`. `analyse_gene` writes the same detailed table. The notebook includes examples for CNR2, ROR1 and RIC8A.
+
+Broad UMAP panels use the Figure 5A colour families. Detailed panels use the atlas palette, with grey and near-grey colours replaced so they stand apart from the grey background of the expression panels.
+
+Sample origin is tied to study, so these comparisons mix biology with study effects. Healthy cells come only from Gautam2021 (eye) and Ramachandran2019 (liver). Primary tumours come from Durante2020, Bakhoum2021 and Pandiani2021, and metastases from Durante2020 and Lin2021. The studies differ in platform and sequencing depth: median total counts per cell range from about 1,700 (Bakhoum2021, InDrops) to 11,700 (Durante2020 primary tumours), and the notebook shows the full table. Normalisation adjusts mean expression for depth, but the percentage of cells with detected RNA still rises with depth. Use `ROR1_study_broad.csv` and `ROR1_sample_broad.csv` from `analyse_gene` to check whether a pattern holds within studies and samples.
 
 Sample origin and cell identity are separate labels. A primary or metastatic tumour sample also contains non-malignant cells. These plots retain the supplied annotations, including some cells labelled malignant in Healthy samples in the all-cells view. Summaries pool cells across samples, so samples with more cells contribute more.
